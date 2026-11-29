@@ -1,0 +1,37 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum IncomeType {
+  SALARY
+  GIFT
+  INSURANCE_PAYBACK
+}
+
+enum ExpenseType {
+  CREDIT_CARD
+  STANDING_ORDER
+  CHECK
+}
+
+model Income {
+  id        String     @id @default(cuid())
+  date      DateTime   @db.Date
+  type      IncomeType
+  amount    Decimal    @db.Decimal(12, 2)
+  createdAt DateTime   @default(now())
+}
+
+model Expense {
+  id        String      @id @default(cuid())
+  date      DateTime    @db.Date
+  type      ExpenseType
+  title     String
+  amount    Decimal     @db.Decimal(12, 2)
+  createdAt DateTime    @default(now())
+}
